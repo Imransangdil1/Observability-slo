@@ -25,7 +25,7 @@ variable "service" {
 variable "slo_target" {
   description = "Share of requests that must succeed. 0.99 allows 1% to fail."
   type        = number
-  default     = 0.99
+  default     = 99
 
   validation {
     condition     = var.slo_target > 0.5 && var.slo_target < 1
