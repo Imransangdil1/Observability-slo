@@ -1,0 +1,35 @@
+name: Load test
+
+# Run by hand from the Actions tab before a release. GitHub must be able to reach the address.
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Address of the test environment
+        required: true
+        type: string
+      rate:
+        description: Checkouts per second
+        default: "2"
+        type: string
+      duration:
+        description: How long to run
+        default: 2m
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: grafana/setup-k6-action@v1
+      - name: Checkout must meet its SLO
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+          RATE: ${{ inputs.rate }}
+          DURATION: ${{ inputs.duration }}
+        run: k6 run k6/checkout.js
